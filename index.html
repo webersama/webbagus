@@ -3,21 +3,10 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080912">
 <title>Vault — Personal Finance</title>
-<style>
-:root{--bg:#080912;--side:#0d0e1a;--panel:#141526;--panel2:#191a2e;--line:#25263b;--text:#f4f5fb;--muted:#85879f;--green:#08d6a0;--blue:#4c9cff;--pink:#f05d87;--yellow:#f3c75b;--purple:#a783ff;--radius:15px}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}
-.shell{display:flex;min-height:100vh}.sidebar{width:218px;background:var(--side);border-right:1px solid #1b1c2b;padding:23px 14px;position:fixed;inset:0 auto 0 0;display:flex;flex-direction:column;z-index:5}.brand{display:flex;align-items:center;gap:9px;padding:0 8px 28px;font-weight:800;font-size:16px}.brand-mark{width:25px;height:25px;background:var(--green);border-radius:7px;color:#061510;display:grid;place-items:center;font-weight:950}.nav-label{font-size:9px;letter-spacing:1.3px;color:#666982;padding:12px 10px 7px;font-weight:800}.nav button{width:100%;display:flex;align-items:center;gap:12px;padding:11px 12px;margin:2px 0;border:0;border-radius:9px;background:transparent;color:#a3a5bc;text-align:left;font-size:12px}.nav button.active{background:#103b37;color:var(--green);font-weight:750}.nav button:hover{background:#1a1b2b}.nav .ico{width:16px;text-align:center;font-size:14px}.nav .count{margin-left:auto;background:#e84d78;color:white;border-radius:20px;padding:1px 6px;font-size:9px}.side-bottom{margin-top:auto;border-top:1px solid var(--line);padding:15px 8px 0;color:var(--muted);font-size:10px;line-height:1.6}
-.main{margin-left:218px;width:calc(100% - 218px);padding:21px 26px 42px;max-width:1600px}.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px;gap:12px}.greeting{font-size:17px;font-weight:750}.greeting small{display:block;font-size:10px;color:var(--muted);font-weight:450;margin-top:3px}.top-actions{display:flex;align-items:center;gap:9px}.range{display:flex;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:3px}.range button{border:0;background:none;color:var(--muted);padding:5px 8px;border-radius:5px;font-size:9px}.range button.active{background:#282941;color:#fff}.circle-btn,.avatar{height:29px;width:29px;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:#c8c9d8;display:grid;place-items:center}.avatar{border-radius:50%;background:#647de8;color:white;font-weight:800;font-size:10px}
-.page{display:none}.page.active{display:block}.page-title{font-size:17px;margin:0 0 4px}.page-sub{color:var(--muted);font-size:11px;margin:0 0 17px}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:12px}.card{background:var(--panel);border:1px solid #202137;border-radius:var(--radius);padding:16px;min-width:0}.stat-label{font-size:9px;color:var(--muted);letter-spacing:.4px;text-transform:uppercase}.stat-value{font-size:22px;font-weight:850;letter-spacing:-.7px;margin:4px 0 3px}.stat-foot{font-size:9px;color:var(--muted)}.positive{color:var(--green)}.negative{color:var(--pink)}.stat-green{background:linear-gradient(120deg,#08d6a0,#05c99a);color:#06251d;border:0}.stat-green .stat-label,.stat-green .stat-foot{color:#075440}
-.content-grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(250px,.9fr);gap:12px;margin-bottom:12px}.card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:3px}.card-head h3{font-size:12px;margin:0}.card-head span,.muted{color:var(--muted);font-size:9px}.legend{display:flex;gap:10px;font-size:9px;color:var(--muted)}.dot{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:4px}.chart-wrap{height:145px;margin-top:12px;position:relative}.chart-wrap svg{width:100%;height:100%;overflow:visible}.axis{display:flex;justify-content:space-between;color:#65677f;font-size:9px;margin-top:2px}.donut-area{display:flex;align-items:center;justify-content:center;gap:14px;padding:12px 0 8px}.donut{width:112px;height:112px;border-radius:50%;display:grid;place-items:center;position:relative}.donut:after{content:"";position:absolute;inset:16px;border-radius:50%;background:var(--panel)}.donut-center{position:relative;z-index:1;text-align:center;font-weight:850;font-size:15px}.donut-center small{display:block;color:var(--muted);font-size:8px;font-weight:500}.legend-list{display:grid;gap:8px;flex:1;min-width:100px}.legend-row{display:flex;align-items:center;justify-content:space-between;gap:5px;font-size:9px;color:#c4c5d3}.legend-row span:first-child{color:var(--muted)}.bottom-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:12px}.transaction-list,.goal-list{display:grid;gap:8px;margin-top:12px}.transaction{display:flex;align-items:center;gap:9px;padding:8px 0;border-bottom:1px solid #24253a}.transaction:last-child{border:0}.trans-icon{width:29px;height:29px;border-radius:9px;background:#29243c;display:grid;place-items:center}.trans-name{font-size:10px;font-weight:700}.trans-date{font-size:8px;color:var(--muted)}.trans-amount{margin-left:auto;text-align:right;font-size:10px;font-weight:800}.tag{font-size:8px;border-radius:20px;padding:2px 6px;background:#153d36;color:var(--green);display:inline-block;margin-top:3px}.tag.blue{background:#1c2e50;color:var(--blue)}.tag.purple{background:#332747;color:var(--purple)}.tag.yellow{background:#40351d;color:var(--yellow)}
-.goal{margin-top:12px}.goal-top{display:flex;justify-content:space-between;gap:8px;font-size:9px}.goal-top span:last-child{color:var(--green)}.goal-bar{height:5px;background:#292a40;border-radius:9px;margin:6px 0 3px;overflow:hidden}.goal-bar span{display:block;height:100%;background:var(--green);border-radius:9px}.goal-foot{font-size:8px;color:var(--muted)}
-.btn{background:var(--green);border:0;color:#04241a;font-weight:800;padding:9px 13px;border-radius:8px;font-size:10px}.btn.secondary{background:#27283e;color:#e8e9f3;border:1px solid var(--line)}.btn.danger{background:#442237;color:#ffc5d5}.btn.small{padding:6px 9px}.field{display:grid;gap:5px;margin-bottom:11px}.field label{font-size:10px;color:var(--muted)}input,select,textarea{width:100%;border:1px solid var(--line);background:#0d0e1b;color:var(--text);padding:10px;border-radius:8px;outline:none;font-size:11px}input:focus,select:focus,textarea:focus{border-color:var(--green)}textarea{min-height:110px;resize:vertical}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.form-card{max-width:780px}.list{display:grid;gap:8px}.list-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px;background:#0e0f1d;border:1px solid var(--line);border-radius:9px;font-size:11px}.list-row small{display:block;color:var(--muted);font-size:9px}.money{font-weight:800;white-space:nowrap}.empty{color:var(--muted);border:1px dashed var(--line);border-radius:10px;text-align:center;padding:22px;font-size:11px}.notice{background:#30291b;border:1px solid #65532e;color:#f1dcae;border-radius:10px;padding:12px;font-size:10px;line-height:1.6}.note{padding:13px;border:1px solid var(--line);border-radius:10px;background:#0e0f1d}.note h4{font-size:11px;margin:0 0 6px}.note p{font-size:10px;color:#c2c4d3;white-space:pre-wrap;margin:0}.note footer{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:8px;margin-top:10px}.note-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.footer{text-align:center;color:#555870;font-size:9px;margin-top:25px}
-.row-actions{display:flex;gap:5px;flex-wrap:wrap}
-@media(max-width:900px){.sidebar{width:180px}.main{margin-left:180px;width:calc(100% - 180px);padding:18px}.stats{grid-template-columns:repeat(2,1fr)}.content-grid,.bottom-grid{grid-template-columns:1fr}}
-@media(max-width:620px){.sidebar{width:58px;padding:17px 7px}.brand{padding:0 8px 24px}.brand .brand-name,.nav-label,.nav .nav-text,.nav .count,.side-bottom{display:none}.nav button{justify-content:center;padding:12px 5px}.nav .ico{font-size:16px}.main{margin-left:58px;width:calc(100% - 58px);padding:15px 12px 30px}.greeting{font-size:14px}.greeting small{font-size:9px}.range button{padding:5px}.stats{gap:8px}.card{padding:12px}.stat-value{font-size:18px}.donut-area{gap:8px}.donut{width:95px;height:95px}.donut:after{inset:14px}.note-grid{grid-template-columns:1fr}}
-</style></head>
-<body><div class="shell">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="shell">
 <aside class="sidebar">
  <div class="brand"><div class="brand-mark">V</div><span class="brand-name">Vault</span></div>
  <nav class="nav">
@@ -75,62 +64,5 @@
  <section class="page" id="diary"><h2 class="page-title">Personal Diary</h2><p class="page-sub">Ruang pribadi untuk menulis cerita dan refleksi harian.</p><div class="content-grid"><div class="card form-card"><h3 id="diaryFormTitle">New journal entry</h3><input type="hidden" id="diaryEditId"><div class="field"><label>Judul</label><input id="diaryTitle" placeholder="Hari ini..."></div><div class="field"><label>Catatan</label><textarea id="diaryBody" placeholder="Tulis cerita atau hal yang ingin kamu ingat..."></textarea></div><button class="btn" id="saveDiary">Save entry</button> <button class="btn secondary" id="cancelDiaryEdit" style="display:none">Batal edit</button></div><div class="card"><h3>Journal archive</h3><div class="note-grid" id="diaryList" style="margin-top:12px"><div class="empty">Belum ada catatan.</div></div></div></div></section>
  <div class="footer">VAULT · Personal finance dashboard · Data tersimpan di browser ini</div>
 </main></div>
-<script>
-const $=id=>document.getElementById(id),fmt=n=>'Rp'+Math.round(Number(n)||0).toLocaleString('id-ID');
-const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},save=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
-let tx=load('vault_tx',[]),
-    goals=load('vault_goals',[{name:'Tabungan mingguan',target:7800000,current:0}]),
-    diary=load('vault_diary',[]),
-    cfg=load('vault_cfg',{balance:329000,food:150000,drink:20000,saving:150000}),
-    profile=load('vault_profile',{name:'Bagus',initial:'B',weekly:500000,weeklySource:'Uang mingguan Mama'}),
-    range=load('vault_range',30);
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
-
-document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>go(b.dataset.page));
-document.querySelectorAll('[data-goto]').forEach(b=>b.onclick=()=>go(b.dataset.goto));
-function go(id){document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));window.scrollTo({top:0,behavior:'smooth'});}
-
-document.querySelectorAll('#rangeBar button').forEach(b=>b.onclick=()=>{
-  range=Number(b.dataset.range);save('vault_range',range);
-  document.querySelectorAll('#rangeBar button').forEach(x=>x.classList.toggle('active',x===b));
-  render();
-});
-
-const cutoff=()=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-(range-1));return d};
-const inRange=arr=>arr.filter(t=>new Date(t.date)>=cutoff());
-const isExp=t=>t.type==='expense';
-const sum=a=>a.reduce((s,t)=>s+(Number(t.amount)||0),0);
-
-function buckets(){
-  const now=new Date();now.setHours(23,59,59,999);
-  const start=cutoff();
-  let n,labelFn;
-  if(range<=7){n=range;labelFn=i=>{const d=new Date(start);d.setDate(d.getDate()+i);return d.toLocaleDateString('id-ID',{weekday:'short'});};}
-  else if(range<=90){n=Math.ceil(range/7);labelFn=i=>'W'+(i+1);}
-  else {n=12;labelFn=i=>{const d=new Date(start);d.setMonth(d.getMonth()+i);return d.toLocaleDateString('id-ID',{month:'short'});};}
-  const arr=Array.from({length:n},(_,i)=>({income:0,expense:0,label:labelFn(i)}));
-  const span=(now-start)/n;
-  inRange(tx).forEach(t=>{
-    const idx=Math.min(n-1,Math.max(0,Math.floor((new Date(t.date)-start)/span)));
-    if(isExp(t))arr[idx].expense+=Number(t.amount)||0;else arr[idx].income+=Number(t.amount)||0;
-  });
-  return arr;
-}
-
-function drawChart(){
-  const data=buckets(),max=Math.max(1,...data.map(d=>Math.max(d.income,d.expense)));
-  const W=600,H=160,pad=6;
-  const x=i=>data.length===1?W/2:(i/(data.length-1))*(W-2*pad)+pad;
-  const y=v=>H-10-((v/max)*(H-25));
-  const pathOf=key=>data.map((d,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+y(d[key]).toFixed(1)).join(' ');
-  const areaOf=key=>pathOf(key)+` L ${x(data.length-1)} ${H-10} L ${x(0)} ${H-10} Z`;
-  let grid='';for(let i=1;i<=3;i++){const gy=(H-10)-((H-25)*i/3);grid+=`<line x1="0" x2="600" y1="${gy}" y2="${gy}" stroke="#28293d" stroke-width="1"/>`;}
-  $('cashChart').innerHTML=`
-    <defs><linearGradient id="areaG" x1="0" x2="0" y1="0" y2="1">
-      <stop offset="0" stop-color="#08d6a0" stop-opacity=".28"/>
-      <stop offset="1" stop-color="#08d6a0" stop-opacity="0"/>
-    </linearGradient></defs>
-    ${grid}
-    <path d="${areaOf('income')}" fill="url(#areaG)"/>
-    <path d="${pathOf('income')}" fill="none" stroke="#08d6
+<script src="app.js"></script>
+</body></html>
