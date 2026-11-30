@@ -62,7 +62,7 @@
 
  <section class="page" id="transactions"><h2 class="page-title">Transactions</h2><p class="page-sub">Catat dan kelola pemasukan/pengeluaranmu.</p><div class="content-grid"><div class="card form-card"><h3 id="txFormTitle">Tambah transaksi</h3><input type="hidden" id="txEditId"><div class="form-grid"><div class="field"><label>Jenis transaksi</label><select id="txType"><option value="expense">Pengeluaran</option><option value="income">Pemasukan</option></select></div><div class="field"><label>Kategori</label><select id="txCategory"><option>Makanan</option><option>Minuman</option><option>Transportasi</option><option>Kebutuhan kost</option><option>Kuliah</option><option>Tabungan</option><option>Lainnya</option><option>Uang mingguan Mama</option></select></div></div><div class="field"><label>Nominal (Rp)</label><input id="txAmount" type="number" min="1" placeholder="Contoh: 12000"></div><div class="field"><label>Deskripsi</label><input id="txDesc" placeholder="Contoh: makan siang nasi telur"></div><button class="btn" id="addTx">+ Save transaction</button> <button class="btn secondary" id="cancelTxEdit" style="display:none">Batal edit</button></div><div class="card"><h3>Riwayat transaksi</h3><p class="muted">Terbaru berada di bagian atas.</p><div class="list" id="allTransactions"><div class="empty">Belum ada transaksi.</div></div></div></div></section>
 
- <section class="page" id="income"><h2 class="page-title">Income</h2><p class="page-sub">Pemasukan rutin dan sumber uangmu.</p><div class="stats"><div class="card"><div class="stat-label">Weekly allowance</div><div class="stat-value" id="weeklyLabel">Rp500.000</div><div class="stat-foot">Uang mingguan dari Mama</div></div><div class="card"><div class="stat-label">4-week projection</div><div class="stat-value" id="projLabel">Rp2.000.000</div><div class="stat-foot">Proyeksi, bukan saldo saat ini</div></div></div><div class="card form-card"><h3>Atur uang mingguan</h3><div class="field"><label>Nominal uang mingguan (Rp)</label><input id="weeklyAmount" type="number" min="0"></div><div class="field"><label>Sumber</label><input id="weeklySource"></div><button class="btn" id="saveWeekly">Simpan pengaturan</button><h3 style="margin-top:16px">Catat uang masuk</h3><div class="field"><label>Nominal (Rp)</label><input id="incomeAmount" type="number" placeholder="500000"></div><div class="field"><label>Sumber</label><input id="incomeDesc" value="Uang mingguan Mama"></div><button class="btn" id="addIncome">+ Catat pemasukan</button></div></section>
+ <section class="page" id="income"><h2 class="page-title">Income</h2><p class="page-sub">Pemasukan rutin dan sumber uangmu.</p><div class="stats"><div class="card"><div class="stat-label">Weekly allowance</div><div class="stat-value" id="weeklyLabel">Rp500.000</div><div class="stat-foot" id="weeklySourceLabel">Uang mingguan dari Mama</div></div><div class="card"><div class="stat-label">4-week projection</div><div class="stat-value" id="projLabel">Rp2.000.000</div><div class="stat-foot">Proyeksi, bukan saldo saat ini</div></div></div><div class="card form-card"><h3>Atur uang mingguan</h3><div class="field"><label>Nominal uang mingguan (Rp)</label><input id="weeklyAmount" type="number" min="0"></div><div class="field"><label>Sumber</label><input id="weeklySource"></div><button class="btn" id="saveWeekly">Simpan pengaturan</button><h3 style="margin-top:16px">Catat uang masuk</h3><div class="field"><label>Nominal (Rp)</label><input id="incomeAmount" type="number" placeholder="500000"></div><div class="field"><label>Sumber</label><input id="incomeDesc" value="Uang mingguan Mama"></div><button class="btn" id="addIncome">+ Catat pemasukan</button></div></section>
 
  <section class="page" id="budget"><h2 class="page-title">Budget planner</h2><p class="page-sub">Atur batas anggaran agar uang mingguan terarah.</p><div class="content-grid"><div class="card form-card"><h3>Anggaran berjalan</h3><div class="field"><label>Total uang tersedia (Rp)</label><input id="budgetTotal" type="number"></div><div class="field"><label>Anggaran makan per minggu (Rp)</label><input id="budgetFood" type="number"></div><div class="field"><label>Anggaran minuman per minggu (Rp)</label><input id="budgetDrink" type="number"></div><div class="field"><label>Target tabungan per minggu (Rp)</label><input id="budgetSave" type="number"></div><button class="btn" id="saveBudget">Save budget</button></div><div class="card"><h3>Budget snapshot</h3><div id="budgetSnapshot" class="list"></div><p class="muted" style="margin-top:12px">Angka dapat diubah sesuai kebutuhan wajib, biaya kost, transportasi, dan harga makanan di sekitarmu.</p></div></div></section>
 
@@ -87,31 +87,26 @@ let tx=load('vault_tx',[]),
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 
-// NAV
 document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>go(b.dataset.page));
 document.querySelectorAll('[data-goto]').forEach(b=>b.onclick=()=>go(b.dataset.goto));
 function go(id){document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));window.scrollTo({top:0,behavior:'smooth'});}
 
-// RANGE
 document.querySelectorAll('#rangeBar button').forEach(b=>b.onclick=()=>{
   range=Number(b.dataset.range);save('vault_range',range);
   document.querySelectorAll('#rangeBar button').forEach(x=>x.classList.toggle('active',x===b));
   render();
 });
 
-// HELPERS
 const cutoff=()=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-(range-1));return d};
 const inRange=arr=>arr.filter(t=>new Date(t.date)>=cutoff());
 const isExp=t=>t.type==='expense';
 const sum=a=>a.reduce((s,t)=>s+(Number(t.amount)||0),0);
 
-// PERIOD BUCKETS untuk chart
 function buckets(){
   const now=new Date();now.setHours(23,59,59,999);
   const start=cutoff();
   let n,labelFn;
   if(range<=7){n=range;labelFn=i=>{const d=new Date(start);d.setDate(d.getDate()+i);return d.toLocaleDateString('id-ID',{weekday:'short'});};}
-  else if(range<=30){n=Math.ceil(range/7);labelFn=i=>'W'+(i+1);}
   else if(range<=90){n=Math.ceil(range/7);labelFn=i=>'W'+(i+1);}
   else {n=12;labelFn=i=>{const d=new Date(start);d.setMonth(d.getMonth()+i);return d.toLocaleDateString('id-ID',{month:'short'});};}
   const arr=Array.from({length:n},(_,i)=>({income:0,expense:0,label:labelFn(i)}));
@@ -123,7 +118,6 @@ function buckets(){
   return arr;
 }
 
-// CHART
 function drawChart(){
   const data=buckets(),max=Math.max(1,...data.map(d=>Math.max(d.income,d.expense)));
   const W=600,H=160,pad=6;
@@ -133,4 +127,10 @@ function drawChart(){
   const areaOf=key=>pathOf(key)+` L ${x(data.length-1)} ${H-10} L ${x(0)} ${H-10} Z`;
   let grid='';for(let i=1;i<=3;i++){const gy=(H-10)-((H-25)*i/3);grid+=`<line x1="0" x2="600" y1="${gy}" y2="${gy}" stroke="#28293d" stroke-width="1"/>`;}
   $('cashChart').innerHTML=`
-    <defs><linearGradient id="areaG" x1="0" x2="0" y1="0" y
+    <defs><linearGradient id="areaG" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#08d6a0" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#08d6a0" stop-opacity="0"/>
+    </linearGradient></defs>
+    ${grid}
+    <path d="${areaOf('income')}" fill="url(#areaG)"/>
+    <path d="${pathOf('income')}" fill="none" stroke="#08d6
